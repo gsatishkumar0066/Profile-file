@@ -33,6 +33,18 @@ The following are independent reference implementations and hands-on labs, not e
 | [Actions Runner Controller](./github-actions-arc-eks) | Isolated runner scale sets and EKS operational considerations |
 | [Troubleshooting runbooks](./devops-troubleshooting) | Terraform state, Kubernetes failures, CI performance and IAM |
 
+## Additional application portfolio examples
+
+These supplied projects are included as practice workloads alongside the infrastructure labs.
+
+| Project | What it demonstrates |
+|---|---|
+| [TaskFlow API](./portfolio-apps/taskflow-api) | Python REST API, SQLite, Docker and automated testing |
+| [ExpenseLens CLI](./portfolio-apps/expense-lens-cli) | Python CLI automation, SQLite, CSV exports and automated testing |
+| [DevMetrics Dashboard](./portfolio-apps/devmetrics-dashboard) | Responsive static web dashboard and local demo data |
+
+[Application portfolio overview](./portfolio-apps) · [Application CI workflow](./.github/workflows/portfolio-apps-ci.yml)
+
 ## Reference architecture
 
 ```mermaid

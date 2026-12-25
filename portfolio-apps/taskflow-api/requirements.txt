@@ -1,0 +1,5 @@
+# Core service runs with Python 3.10+ standard library.
+# Optional HTTP framework dependencies for production deployment:
+fastapi>=0.110.0
+uvicorn>=0.29.0
+pytest>=8.0.0

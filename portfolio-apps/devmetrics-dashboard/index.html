@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevMetrics — Sprint & Project Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>DevMetrics Dashboard</h1>
+        <p class="subtitle">Track sprint progress, task status, and team focus (demo data stored locally).</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn secondary" type="button">Toggle Theme</button>
+        <button id="resetDemo" class="btn secondary" type="button">Reset Demo</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Sprint metrics">
+      <div class="card kpi">
+        <span class="label">Total Tasks</span>
+        <strong id="kpiTotal">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="label">In Progress</span>
+        <strong id="kpiActive">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="label">Completed</span>
+        <strong id="kpiDone">0</strong>
+      </div>
+      <div class="card kpi">
+        <span class="label">Completion Rate</span>
+        <strong id="kpiRate">0%</strong>
+      </div>
+    </section>
+
+    <section class="card form-card">
+      <form id="taskForm" class="task-form">
+        <input id="taskTitle" type="text" placeholder="Add a sprint task..." required />
+        <select id="taskPriority" aria-label="Priority">
+          <option value="High">High Priority</option>
+          <option value="Medium" selected>Medium Priority</option>
+          <option value="Low">Low Priority</option>
+        </select>
+        <select id="taskStatus" aria-label="Status">
+          <option value="Todo">Todo</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Done">Done</option>
+        </select>
+        <button class="btn primary" type="submit">Add Task</button>
+      </form>
+    </section>
+
+    <section class="filters">
+      <input id="searchInput" type="search" placeholder="Search tasks..." />
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="All">All Statuses</option>
+        <option value="Todo">Todo</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Done">Done</option>
+      </select>
+    </section>
+
+    <section class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th class="right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="taskRows"></tbody>
+      </table>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
