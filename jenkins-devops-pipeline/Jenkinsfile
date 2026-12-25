@@ -1,0 +1,13 @@
+pipeline {
+  agent { label 'isolated-docker' }
+  options { timestamps(); disableConcurrentBuilds() }
+  environment { IMAGE = "devops-lab:${BUILD_NUMBER}" }
+  stages {
+    stage('Test') { steps { sh 'python3 -m unittest discover -s app/tests -v' } }
+    stage('Build') { steps { sh 'docker build -t "$IMAGE" .' } }
+    stage('Security Gate') {
+      steps { sh 'trivy image --exit-code 1 --severity HIGH,CRITICAL "$IMAGE"' }
+    }
+  }
+  post { always { sh 'docker image rm "$IMAGE" || true'; deleteDir() } }
+}

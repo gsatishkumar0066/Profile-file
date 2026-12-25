@@ -1,0 +1,19 @@
+replicaCount: 2
+image:
+  repository: devops-lab
+  tag: local
+  pullPolicy: IfNotPresent
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 128Mi
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 65
+pdb:
+  enabled: true

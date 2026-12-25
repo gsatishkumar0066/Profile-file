@@ -1,0 +1,5 @@
+githubConfigUrl: https://github.com/REPLACE_OWNER/REPLACE_REPOSITORY
+githubConfigSecret: arc-github-app
+runnerScaleSetName: devops-lab-runners
+minRunners: 0
+maxRunners: 5

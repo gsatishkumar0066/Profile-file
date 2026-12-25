@@ -1,0 +1,13 @@
+groups:
+  - name: devops-lab
+    rules:
+      - alert: LabTargetDown
+        expr: up{job="devops-lab"} == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "DevOps lab target cannot be scraped"}
+      - alert: LabHighServerErrorRate
+        expr: '(sum(rate(http_requests_total{status=~"5.."}[5m])) or vector(0)) / clamp_min(sum(rate(http_requests_total[5m])), 0.001) > 0.05'
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Server error rate exceeds five percent"}

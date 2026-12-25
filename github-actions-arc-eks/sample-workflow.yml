@@ -1,0 +1,10 @@
+name: ARC runner smoke test
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: devops-lab-runners
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Ephemeral runner is available"

@@ -1,0 +1,13 @@
+{{- $replicas := int .Values.replicaCount }}
+{{- if .Values.autoscaling.enabled }}{{- $replicas = int .Values.autoscaling.minReplicas }}{{- end }}
+{{- if and .Values.pdb.enabled (ge $replicas 2) }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}

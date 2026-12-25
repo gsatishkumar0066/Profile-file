@@ -1,0 +1,2 @@
+region = "ap-south-1"
+admin_cidr = "192.0.2.1/32" # Replace; this is a documentation address.
