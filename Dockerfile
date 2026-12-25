@@ -1,6 +1,8 @@
-FROM python:3.12-slim
+FROM python:3.12-alpine
 WORKDIR /app
-RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home app
+RUN apk upgrade --no-cache \
+    && addgroup -S -g 10001 app \
+    && adduser -S -D -H -u 10001 -G app app
 COPY --chown=10001:10001 app/server.py /app/server.py
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8080
 USER 10001:10001
